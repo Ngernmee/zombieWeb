@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,27 +8,129 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
+    :root,
+    [data-theme="dark"] {
       --bg-canvas: #090d14;
       --bg-elevated: #0f1622;
-      --bg-card: rgba(18, 26, 40, 0.82);
+      --bg-card: rgba(18, 26, 40, 0.84);
       --bg-card-solid: #121a28;
+      --bg-surface: rgba(15, 23, 42, 0.78);
       --bg-soft: rgba(30, 41, 59, 0.65);
       --border-subtle: rgba(148, 163, 184, 0.16);
       --border-strong: rgba(248, 113, 113, 0.42);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --accent-crimson: #ef4444;
-      --accent-crimson-deep: #b91c1c;
-      --accent-crimson-soft: rgba(239, 68, 68, 0.14);
+      --accent: #ef4444;
+      --accent-deep: #b91c1c;
+      --accent-light: #fca5a5;
+      --accent-soft: rgba(239, 68, 68, 0.14);
       --accent-emerald: #10b981;
       --accent-emerald-soft: rgba(16, 185, 129, 0.14);
       --accent-amber: #f59e0b;
       --accent-amber-soft: rgba(245, 158, 11, 0.15);
-      --glow-crimson: 0 12px 35px rgba(239, 68, 68, 0.22);
+      --glow-accent: 0 12px 35px rgba(239, 68, 68, 0.24);
       --glow-emerald: 0 12px 30px rgba(16, 185, 129, 0.22);
       --glow-discord: 0 12px 32px rgba(88, 101, 242, 0.28);
+      --header-bg: rgba(11, 16, 25, 0.82);
+      --grid-line: rgba(148, 163, 184, 0.035);
+      --radial-1: rgba(239, 68, 68, 0.14);
+      --radial-2: rgba(16, 185, 129, 0.10);
+      --hero-bg: linear-gradient(125deg, rgba(239, 68, 68, 0.18) 0%, rgba(15, 23, 42, 0.92) 48%, rgba(16, 185, 129, 0.12) 100%);
+      --title-grad: linear-gradient(90deg, #ffffff 0%, #fca5a5 100%);
+    }
+
+    [data-theme="sakura"] {
+      --bg-canvas: #160c14;
+      --bg-elevated: #21111e;
+      --bg-card: rgba(38, 19, 35, 0.84);
+      --bg-card-solid: #281425;
+      --bg-surface: rgba(46, 23, 42, 0.78);
+      --bg-soft: rgba(66, 32, 60, 0.65);
+      --border-subtle: rgba(244, 114, 182, 0.22);
+      --border-strong: rgba(251, 113, 133, 0.5);
+      --text-primary: #fff1f7;
+      --text-secondary: #fbcfe8;
+      --text-muted: #d896b8;
+      --accent: #ec4899;
+      --accent-deep: #be185d;
+      --accent-light: #f9a8d4;
+      --accent-soft: rgba(236, 72, 153, 0.16);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(52, 211, 153, 0.15);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.16);
+      --glow-accent: 0 12px 35px rgba(236, 72, 153, 0.28);
+      --glow-emerald: 0 12px 30px rgba(52, 211, 153, 0.22);
+      --glow-discord: 0 12px 32px rgba(129, 140, 248, 0.28);
+      --header-bg: rgba(24, 12, 22, 0.84);
+      --grid-line: rgba(244, 114, 182, 0.045);
+      --radial-1: rgba(236, 72, 153, 0.18);
+      --radial-2: rgba(251, 191, 36, 0.09);
+      --hero-bg: linear-gradient(125deg, rgba(236, 72, 153, 0.22) 0%, rgba(36, 17, 33, 0.94) 52%, rgba(244, 114, 182, 0.14) 100%);
+      --title-grad: linear-gradient(90deg, #ffffff 0%, #f9a8d4 100%);
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #f4f6fa;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-solid: #ffffff;
+      --bg-surface: rgba(241, 245, 249, 0.92);
+      --bg-soft: rgba(226, 232, 240, 0.75);
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(220, 38, 38, 0.38);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #dc2626;
+      --accent-deep: #991b1b;
+      --accent-light: #dc2626;
+      --accent-soft: rgba(220, 38, 38, 0.1);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.14);
+      --glow-accent: 0 10px 26px rgba(220, 38, 38, 0.2);
+      --glow-emerald: 0 10px 24px rgba(5, 150, 105, 0.2);
+      --glow-discord: 0 10px 26px rgba(88, 101, 242, 0.22);
+      --header-bg: rgba(255, 255, 255, 0.86);
+      --grid-line: rgba(15, 23, 42, 0.04);
+      --radial-1: rgba(220, 38, 38, 0.08);
+      --radial-2: rgba(5, 150, 105, 0.08);
+      --hero-bg: linear-gradient(125deg, rgba(220, 38, 38, 0.10) 0%, rgba(255, 255, 255, 0.96) 52%, rgba(5, 150, 105, 0.09) 100%);
+      --title-grad: linear-gradient(90deg, #0f172a 0%, #dc2626 100%);
+    }
+
+    [data-theme="cyber"] {
+      --bg-canvas: #061114;
+      --bg-elevated: #0a1b20;
+      --bg-card: rgba(11, 31, 37, 0.84);
+      --bg-card-solid: #0e262e;
+      --bg-surface: rgba(9, 25, 31, 0.82);
+      --bg-soft: rgba(16, 46, 56, 0.72);
+      --border-subtle: rgba(45, 212, 191, 0.2);
+      --border-strong: rgba(16, 185, 129, 0.5);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #5eead4;
+      --accent: #10b981;
+      --accent-deep: #047857;
+      --accent-light: #6ee7b7;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-emerald: #2dd4bf;
+      --accent-emerald-soft: rgba(45, 212, 191, 0.16);
+      --accent-amber: #facc15;
+      --accent-amber-soft: rgba(250, 204, 21, 0.15);
+      --glow-accent: 0 12px 35px rgba(16, 185, 129, 0.26);
+      --glow-emerald: 0 12px 30px rgba(45, 212, 191, 0.24);
+      --glow-discord: 0 12px 32px rgba(88, 101, 242, 0.28);
+      --header-bg: rgba(7, 19, 23, 0.85);
+      --grid-line: rgba(45, 212, 191, 0.045);
+      --radial-1: rgba(16, 185, 129, 0.16);
+      --radial-2: rgba(56, 189, 248, 0.10);
+      --hero-bg: linear-gradient(125deg, rgba(16, 185, 129, 0.20) 0%, rgba(9, 25, 31, 0.94) 52%, rgba(56, 189, 248, 0.12) 100%);
+      --title-grad: linear-gradient(90deg, #ffffff 0%, #6ee7b7 100%);
     }
 
     * {
@@ -51,10 +153,11 @@
       flex-direction: column;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(239, 68, 68, 0.14), transparent 36%),
-        radial-gradient(circle at 85% 18%, rgba(16, 185, 129, 0.10), transparent 38%),
-        linear-gradient(180deg, #0b1019 0%, #090d14 55%, #070a10 100%);
+        radial-gradient(circle at 15% 10%, var(--radial-1), transparent 38%),
+        radial-gradient(circle at 85% 18%, var(--radial-2), transparent 40%),
+        linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-elevated) 100%);
       position: relative;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     body::before {
@@ -63,26 +166,28 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 44px 44px;
       z-index: 0;
     }
 
     /* Sticky Top Navigation */
     header {
-      background: rgba(11, 16, 25, 0.82);
+      background: var(--header-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
       z-index: 120;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      animation: assembleDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 22px;
       display: flex;
@@ -112,14 +217,15 @@
     .brand-badge {
       width: 42px;
       height: 42px;
-      background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
-      border: 1px solid rgba(254, 202, 202, 0.28);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+      box-shadow: var(--glow-accent);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
     }
 
     .brand-title {
@@ -128,7 +234,7 @@
       font-size: 1.42rem;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      background: linear-gradient(90deg, #ffffff 0%, #fca5a5 100%);
+      background: var(--title-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.1;
@@ -142,6 +248,13 @@
       margin-top: 2px;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     nav.tab-bar {
       display: flex;
       align-items: center;
@@ -151,13 +264,13 @@
     }
 
     .tab-btn {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(128, 128, 128, 0.04);
       border: 1px solid transparent;
       color: var(--text-secondary);
       font-family: 'Kanit', sans-serif;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 500;
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 9px;
       cursor: pointer;
       display: inline-flex;
@@ -178,18 +291,65 @@
     }
 
     .tab-btn:hover {
-      background-color: rgba(255, 255, 255, 0.06);
-      border-color: rgba(148, 163, 184, 0.2);
-      color: #ffffff;
+      background-color: var(--bg-soft);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
       transform: translateY(-1px);
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22) 0%, rgba(185, 28, 28, 0.14) 100%);
-      color: #fca5a5;
-      border-color: rgba(248, 113, 113, 0.45);
-      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.2);
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--bg-soft) 100%);
+      color: var(--accent-light);
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
       font-weight: 600;
+    }
+
+    /* Theme Switcher */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .theme-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-soft);
+    }
+
+    .theme-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      font-weight: 600;
+    }
+
+    .theme-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.45);
     }
 
     /* Main Container */
@@ -205,22 +365,57 @@
 
     .tab-panel {
       display: none;
-      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .tab-panel.active {
       display: block;
     }
 
-    @keyframes fadeSlideUp {
-      from {
+    /* Piece-by-Piece UI Assembly Animation */
+    @keyframes assembleUp {
+      0% {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(24px) scale(0.975);
       }
-      to {
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes assembleDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-18px);
+      }
+      100% {
         opacity: 1;
         transform: translateY(0);
       }
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.88) translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .tab-panel.active .ui-piece {
+      animation: assembleUp 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--stagger, 0) * 85ms);
+    }
+
+    .tab-panel.active .ui-pop {
+      animation: popIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--stagger, 0) * 75ms);
     }
 
     /* Hero Banner inside Home */
@@ -229,16 +424,16 @@
       border-radius: 18px;
       padding: 36px 34px;
       margin-bottom: 34px;
-      background:
-        linear-gradient(125deg, rgba(239, 68, 68, 0.18) 0%, rgba(15, 23, 42, 0.92) 48%, rgba(16, 185, 129, 0.12) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+      background: var(--hero-bg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
     .hero-banner::after {
@@ -250,7 +445,8 @@
       font-weight: 700;
       font-size: 6.5rem;
       letter-spacing: 6px;
-      color: rgba(255, 255, 255, 0.035);
+      color: var(--text-primary);
+      opacity: 0.035;
       pointer-events: none;
       line-height: 1;
     }
@@ -261,27 +457,78 @@
       z-index: 1;
     }
 
+    .hero-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
     .hero-tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      color: #fca5a5;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-light);
       font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 0.5px;
-      margin-bottom: 14px;
     }
 
     .hero-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #ef4444;
-      box-shadow: 0 0 10px #ef4444;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .discord-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(88, 101, 242, 0.16);
+      border: 1px solid rgba(114, 137, 218, 0.45);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .discord-live-pill:hover {
+      background: rgba(88, 101, 242, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .discord-live-pill svg {
+      width: 15px;
+      height: 15px;
+      fill: #818cf8;
+      flex-shrink: 0;
+    }
+
+    .discord-count-num {
+      font-weight: 700;
+      color: #818cf8;
+    }
+
+    [data-theme="light"] .discord-count-num {
+      color: #4f46e5;
+    }
+
+    .discord-online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
     }
 
     .hero-title {
@@ -294,7 +541,7 @@
     }
 
     .hero-title span {
-      color: #f87171;
+      color: var(--accent);
     }
 
     .hero-desc {
@@ -312,9 +559,9 @@
     }
 
     .hero-btn-primary {
-      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
       color: #ffffff;
-      border: 1px solid rgba(254, 202, 202, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       padding: 12px 22px;
       border-radius: 10px;
       font-family: 'Kanit', sans-serif;
@@ -324,19 +571,18 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: var(--glow-crimson);
+      box-shadow: var(--glow-accent);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .hero-btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 38px rgba(239, 68, 68, 0.35);
     }
 
     .hero-btn-secondary {
-      background: rgba(15, 23, 42, 0.75);
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
       padding: 12px 20px;
       border-radius: 10px;
       font-family: 'Kanit', sans-serif;
@@ -350,15 +596,15 @@
     }
 
     .hero-btn-secondary:hover {
-      background: rgba(30, 41, 59, 0.9);
-      border-color: rgba(255, 255, 255, 0.45);
+      background: var(--bg-soft);
+      border-color: var(--border-strong);
       transform: translateY(-2px);
     }
 
     /* Section Headings */
     .section-header {
       margin-bottom: 24px;
-      border-left: 4px solid var(--accent-crimson);
+      border-left: 4px solid var(--accent);
       padding-left: 16px;
     }
 
@@ -393,21 +639,21 @@
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
       transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .shot-card:hover {
-      border-color: rgba(248, 113, 113, 0.5);
+      border-color: var(--border-strong);
       transform: translateY(-5px);
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(248, 113, 113, 0.22);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.28);
     }
 
     .shot-img-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background-color: #0b111c;
+      background-color: var(--bg-elevated);
       overflow: hidden;
     }
 
@@ -415,7 +661,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 58%, rgba(9, 13, 20, 0.72) 100%);
+      background: linear-gradient(180deg, transparent 58%, rgba(0, 0, 0, 0.55) 100%);
       pointer-events: none;
     }
 
@@ -437,14 +683,14 @@
       align-items: center;
       justify-content: space-between;
       border-top: 1px solid var(--border-subtle);
-      background: rgba(15, 23, 42, 0.78);
+      background: var(--bg-surface);
       font-size: 0.96rem;
       color: var(--text-secondary);
       gap: 12px;
     }
 
     .shot-caption strong {
-      color: #ffffff;
+      color: var(--text-primary);
       font-weight: 600;
     }
 
@@ -453,9 +699,9 @@
       align-items: center;
       gap: 6px;
       font-size: 0.84rem;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.28);
+      color: var(--accent-light);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
       padding: 4px 10px;
       border-radius: 999px;
       flex-shrink: 0;
@@ -476,14 +722,14 @@
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 34px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
     }
 
     .howto-title {
       font-family: 'Chakra Petch', 'Kanit', sans-serif;
       font-size: 2rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 6px;
       display: flex;
       align-items: center;
@@ -493,7 +739,7 @@
     .howto-title svg {
       width: 28px;
       height: 28px;
-      stroke: #f87171;
+      stroke: var(--accent);
       fill: none;
       stroke-width: 2.2;
     }
@@ -511,7 +757,7 @@
     }
 
     .step-item {
-      background: rgba(15, 23, 42, 0.72);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 18px 20px;
@@ -523,17 +769,17 @@
 
     .step-item:hover {
       transform: translateX(4px);
-      border-color: rgba(248, 113, 113, 0.4);
-      background: rgba(23, 35, 58, 0.88);
+      border-color: var(--border-strong);
+      background: var(--bg-soft);
     }
 
     .step-num {
       width: 42px;
       height: 42px;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fca5a5;
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-surface));
+      border: 1px solid var(--border-strong);
+      color: var(--accent-light);
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
       font-size: 1.25rem;
@@ -547,9 +793,9 @@
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #34d399;
+      background: var(--accent-emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent-emerald);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -569,7 +815,7 @@
     .step-text {
       font-size: 1.1rem;
       font-weight: 500;
-      color: #f8fafc;
+      color: var(--text-primary);
     }
 
     /* Update Tab */
@@ -580,12 +826,12 @@
       border-radius: 16px;
       overflow: hidden;
       max-width: 860px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
     }
 
     .update-image-wrap {
       width: 100%;
-      background-color: #06090f;
+      background-color: var(--bg-elevated);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -605,7 +851,7 @@
       display: inline-block;
       font-size: 0.88rem;
       font-weight: 600;
-      color: #34d399;
+      color: var(--accent-emerald);
       background-color: var(--accent-emerald-soft);
       border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 4px 12px;
@@ -616,7 +862,7 @@
     .update-title {
       font-size: 1.6rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 14px;
     }
 
@@ -641,7 +887,7 @@
       font-size: 1.95rem;
       font-weight: 700;
       margin-bottom: 6px;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .download-grid {
@@ -660,38 +906,38 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 24px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .dl-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(148, 163, 184, 0.36);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+      border-color: var(--border-strong);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
     }
 
     .dl-card.featured {
       border-color: rgba(16, 185, 129, 0.45);
-      background: linear-gradient(165deg, rgba(16, 185, 129, 0.12) 0%, rgba(18, 26, 40, 0.9) 65%);
+      background: linear-gradient(165deg, var(--accent-emerald-soft) 0%, var(--bg-card) 65%);
     }
 
     .dl-icon-box {
       width: 52px;
       height: 52px;
       border-radius: 12px;
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #f8fafc;
+      color: var(--text-primary);
       margin-bottom: 18px;
     }
 
     .dl-card.featured .dl-icon-box {
       background: var(--accent-emerald-soft);
       border-color: rgba(16, 185, 129, 0.4);
-      color: #34d399;
+      color: var(--accent-emerald);
     }
 
     .dl-icon-box svg {
@@ -707,7 +953,7 @@
     .dl-title {
       font-size: 1.3rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       margin-bottom: 8px;
     }
 
@@ -715,7 +961,7 @@
       display: inline-block;
       margin-top: 4px;
       font-size: 0.86rem;
-      color: #fcd34d;
+      color: var(--accent-amber);
       background-color: var(--accent-amber-soft);
       border: 1px solid rgba(245, 158, 11, 0.38);
       padding: 4px 11px;
@@ -733,9 +979,9 @@
       width: 100%;
       padding: 13px 16px;
       border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(30, 41, 59, 0.9);
-      color: #ffffff;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      color: var(--text-primary);
       font-family: 'Kanit', sans-serif;
       font-size: 0.98rem;
       font-weight: 600;
@@ -759,8 +1005,8 @@
     }
 
     .btn-action:hover {
-      background: rgba(51, 65, 85, 0.95);
-      border-color: rgba(248, 113, 113, 0.5);
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
       transform: translateY(-1px);
     }
 
@@ -781,9 +1027,9 @@
       margin-top: 22px;
       padding: 14px 18px;
       border-radius: 10px;
-      background: rgba(15, 23, 42, 0.92);
+      background: var(--bg-surface);
       border: 1px solid rgba(245, 158, 11, 0.42);
-      color: #fde68a;
+      color: var(--accent-amber);
       font-size: 0.94rem;
       display: none;
       align-items: center;
@@ -797,7 +1043,7 @@
     .status-toast svg {
       width: 18px;
       height: 18px;
-      stroke: #f59e0b;
+      stroke: var(--accent-amber);
       fill: none;
       stroke-width: 2;
       flex-shrink: 0;
@@ -811,7 +1057,7 @@
       border-radius: 16px;
       padding: 32px;
       max-width: 680px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
     }
 
     .contact-list {
@@ -825,21 +1071,20 @@
       display: flex;
       align-items: center;
       gap: 20px;
-      background: rgba(15, 23, 42, 0.82);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 20px;
       text-decoration: none;
-      color: #ffffff;
-      margin-top: 0;
+      color: var(--text-primary);
       transition: all 0.22s ease;
     }
 
     .yt-link-box:hover {
       border-color: rgba(239, 68, 68, 0.6);
-      background: rgba(30, 41, 59, 0.95);
+      background: var(--bg-soft);
       transform: translateY(-2px);
-      box-shadow: var(--glow-crimson);
+      box-shadow: 0 12px 35px rgba(239, 68, 68, 0.22);
     }
 
     .yt-icon-emblem {
@@ -862,7 +1107,7 @@
 
     .dc-link-box:hover {
       border-color: rgba(114, 137, 218, 0.65);
-      background: rgba(30, 41, 59, 0.95);
+      background: var(--bg-soft);
       transform: translateY(-2px);
       box-shadow: var(--glow-discord);
     }
@@ -889,13 +1134,31 @@
       font-size: 1.22rem;
       font-weight: 600;
       margin-bottom: 2px;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
     .yt-info span {
       font-size: 0.9rem;
       color: var(--text-muted);
       word-break: break-all;
+    }
+
+    .dc-member-meta {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .dc-badge-chip {
+      background: rgba(88, 101, 242, 0.16);
+      border: 1px solid rgba(114, 137, 218, 0.38);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 500;
     }
 
     /* Donate Tab */
@@ -906,11 +1169,11 @@
       border-radius: 16px;
       padding: 32px;
       max-width: 620px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
     }
 
     .donate-frame {
-      background: rgba(15, 23, 42, 0.78);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 18px;
@@ -937,10 +1200,10 @@
       gap: 8px;
       margin-top: 14px;
       padding: 10px 18px;
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
       border-radius: 9px;
-      color: #ffffff;
+      color: var(--text-primary);
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 500;
@@ -948,8 +1211,8 @@
     }
 
     .donate-direct-link:hover {
-      background: rgba(51, 65, 85, 0.95);
-      border-color: rgba(248, 113, 113, 0.45);
+      background: var(--bg-card-solid);
+      border-color: var(--border-strong);
     }
 
     .donate-direct-link svg {
@@ -968,14 +1231,14 @@
       border-radius: 16px;
       padding: 36px;
       max-width: 780px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
     }
 
     .makeby-hero-title {
       font-family: 'Chakra Petch', sans-serif;
       font-size: 2.9rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
       letter-spacing: 0.8px;
       line-height: 1.15;
       margin-bottom: 22px;
@@ -984,7 +1247,7 @@
     }
 
     .makeby-hero-title span {
-      color: #f87171;
+      color: var(--accent);
     }
 
     .creator-details {
@@ -997,7 +1260,7 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      background: rgba(15, 23, 42, 0.75);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 16px 18px;
@@ -1006,7 +1269,7 @@
     .creator-row svg {
       width: 22px;
       height: 22px;
-      stroke: #34d399;
+      stroke: var(--accent-emerald);
       fill: none;
       stroke-width: 2;
       stroke-linecap: round;
@@ -1017,7 +1280,7 @@
 
     .creator-row p {
       font-size: 1.06rem;
-      color: #f8fafc;
+      color: var(--text-primary);
     }
 
     /* Lightbox Modal */
@@ -1134,13 +1397,14 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border-subtle);
-      background: rgba(9, 13, 20, 0.9);
+      background: var(--header-bg);
       padding: 22px;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.88rem;
       position: relative;
       z-index: 1;
+      animation: assembleUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
     }
 
     /* Responsive */
@@ -1192,48 +1456,81 @@
         </div>
       </div>
 
-      <nav class="tab-bar" role="tablist" aria-label="เมนูหลัก">
-        <button class="tab-btn active" data-tab="home" onclick="switchTab('home')" role="tab" aria-selected="true">
-          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M9 20v-6h6v6"></path></svg>
-          <span>Home</span>
-        </button>
+      <div class="nav-right">
+        <nav class="tab-bar" role="tablist" aria-label="เมนูหลัก">
+          <button class="tab-btn active" data-tab="home" onclick="switchTab('home')" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M9 20v-6h6v6"></path></svg>
+            <span>Home</span>
+          </button>
 
-        <button class="tab-btn" data-tab="update" onclick="switchTab('update')" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-          <span>อัปเดต</span>
-        </button>
+          <button class="tab-btn" data-tab="update" onclick="switchTab('update')" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <span>อัปเดต</span>
+          </button>
 
-        <button class="tab-btn" data-tab="download" onclick="switchTab('download')" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span>Download</span>
-        </button>
+          <button class="tab-btn" data-tab="download" onclick="switchTab('download')" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download</span>
+          </button>
 
-        <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          <span>ติดต่อ</span>
-        </button>
+          <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            <span>ติดต่อ</span>
+          </button>
 
-        <button class="tab-btn" data-tab="donate" onclick="switchTab('donate')" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
-          <span>โดเนท</span>
-        </button>
+          <button class="tab-btn" data-tab="donate" onclick="switchTab('donate')" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+            <span>โดเนท</span>
+          </button>
 
-        <button class="tab-btn" data-tab="makeby" onclick="switchTab('makeby')" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          <span>Make By</span>
-        </button>
-      </nav>
+          <button class="tab-btn" data-tab="makeby" onclick="switchTab('makeby')" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>Make By</span>
+          </button>
+        </nav>
+
+        <div class="theme-switcher" role="group" aria-label="เลือกธีมเว็บไซต์">
+          <button class="theme-btn active" data-theme-choice="dark" onclick="setTheme('dark')" title="ธีมมืด (Dark)">
+            <span class="theme-dot" style="background:#ef4444;"></span>
+            <span>Dark</span>
+          </button>
+          <button class="theme-btn" data-theme-choice="sakura" onclick="setTheme('sakura')" title="ธีมซากุระ (Sakura)">
+            <span class="theme-dot" style="background:#ec4899;"></span>
+            <span>Sakura</span>
+          </button>
+          <button class="theme-btn" data-theme-choice="light" onclick="setTheme('light')" title="ธีมสว่าง (ขาว)">
+            <span class="theme-dot" style="background:#f8fafc;"></span>
+            <span>ขาว</span>
+          </button>
+          <button class="theme-btn" data-theme-choice="cyber" onclick="setTheme('cyber')" title="ธีมไซเบอร์ (Cyber)">
+            <span class="theme-dot" style="background:#10b981;"></span>
+            <span>Cyber</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- TAB 1: HOME -->
     <section id="tab-home" class="tab-panel active" role="tabpanel">
-      <div class="hero-banner">
+      <div class="hero-banner ui-piece" style="--stagger: 0;">
         <div class="hero-content">
-          <div class="hero-tag">
-            <span class="hero-dot"></span>
-            <span>SURVIVAL ACTION • 7 DAYS ESCAPE</span>
+          <div class="hero-badges-row">
+            <div class="hero-tag">
+              <span class="hero-dot"></span>
+              <span>SURVIVAL ACTION • 7 DAYS ESCAPE</span>
+            </div>
+            <a class="discord-live-pill" href="https://discord.gg/nuu5NSmVfB" target="_blank" rel="noopener noreferrer" title="เข้าร่วมเซิร์ฟเวอร์ Discord">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              <span>Discord:</span>
+              <span class="discord-count-num" data-dc-members>กำลังโหลด...</span>
+              <span>คน</span>
+              <span class="discord-online-dot" title="ออนไลน์"></span>
+              <span data-dc-online>...</span>
+            </a>
           </div>
           <h1 class="hero-title">SURVIVE <span>IN A ZOMBIE INFESTED CITY</span></h1>
           <p class="hero-desc">ออกสำรวจเมืองร้าง ค้นหาอาวุธ กระสุน ไม้ อาหาร และกล่องพยาบาล เอาชีวิตรอดให้ครบ 7 วันก่อนมุ่งหน้าสู่สนามบินเพื่อขึ้นเครื่องบินหนีออกไปด้วยกัน</p>
@@ -1251,13 +1548,13 @@
         </div>
       </div>
 
-      <div class="section-header">
+      <div class="section-header ui-piece" style="--stagger: 1;">
         <h2>ภาพตัวอย่างภายในเกม</h2>
         <p>คลิกที่รูปภาพเพื่อขยายดูรายละเอียดเต็มหน้าจอ</p>
       </div>
 
       <div class="gallery-grid">
-        <div class="shot-card" onclick="openLightbox('images/screen1.jpg')">
+        <div class="shot-card ui-pop" style="--stagger: 2;" onclick="openLightbox('images/screen1.jpg')">
           <div class="shot-img-wrap">
             <img src="images/screen1.jpg" alt="หน้าหลักเกม Survive In A Zombie Infested City" />
           </div>
@@ -1270,7 +1567,7 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/screen2.jpg')">
+        <div class="shot-card ui-pop" style="--stagger: 3;" onclick="openLightbox('images/screen2.jpg')">
           <div class="shot-img-wrap">
             <img src="images/screen2.jpg" alt="การสำรวจเมืองและเก็บกล่องพยาบาล" />
           </div>
@@ -1283,7 +1580,7 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/screen3.jpg')">
+        <div class="shot-card ui-pop" style="--stagger: 4;" onclick="openLightbox('images/screen3.jpg')">
           <div class="shot-img-wrap">
             <img src="images/screen3.jpg" alt="อาวุธปืนไรเฟิลและการต่อสู้ในเมือง" />
           </div>
@@ -1296,7 +1593,7 @@
           </div>
         </div>
 
-        <div class="shot-card" onclick="openLightbox('images/screen4.jpg')">
+        <div class="shot-card ui-pop" style="--stagger: 5;" onclick="openLightbox('images/screen4.jpg')">
           <div class="shot-img-wrap">
             <img src="images/screen4.jpg" alt="สนามบินและเครื่องบินสำหรับหลบหนี" />
           </div>
@@ -1311,7 +1608,7 @@
       </div>
 
       <!-- How to Play Section -->
-      <div class="howto-wrapper">
+      <div class="howto-wrapper ui-piece" style="--stagger: 6;">
         <h2 class="howto-title">
           <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
@@ -1322,7 +1619,7 @@
         <p class="howto-sub">ทำตามขั้นตอนด้านล่างเพื่อเอาชีวิตรอดให้ครบ 7 วันและหนีออกจากเมือง</p>
 
         <div class="steps-list">
-          <div class="step-item">
+          <div class="step-item ui-piece" style="--stagger: 7;">
             <div class="step-num">1</div>
             <div class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="3" x2="12" y2="7"></line><line x1="12" y1="17" x2="12" y2="21"></line><line x1="3" y1="12" x2="7" y2="12"></line><line x1="17" y1="12" x2="21" y2="12"></line></svg>
@@ -1330,7 +1627,7 @@
             <div class="step-text">1.เก็บปืนหากระสุนเก็บไม้และเตรียมตัวรับมือกับซอมบี้</div>
           </div>
 
-          <div class="step-item">
+          <div class="step-item ui-piece" style="--stagger: 8;">
             <div class="step-num">2</div>
             <div class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="12" y1="11" x2="12" y2="16"></line><line x1="9.5" y1="13.5" x2="14.5" y2="13.5"></line></svg>
@@ -1338,7 +1635,7 @@
             <div class="step-text">2.หาอาหารและกล่องพยาบาล</div>
           </div>
 
-          <div class="step-item">
+          <div class="step-item ui-piece" style="--stagger: 9;">
             <div class="step-num">3</div>
             <div class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -1346,7 +1643,7 @@
             <div class="step-text">3.เล่นให้ครบ 7 วันและรอดชีวิตให้ได้</div>
           </div>
 
-          <div class="step-item">
+          <div class="step-item ui-piece" style="--stagger: 10;">
             <div class="step-num">4</div>
             <div class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
@@ -1354,7 +1651,7 @@
             <div class="step-text">4.พอเล่นครบ 7 วันแล้วให้ไปที่สนามบิน</div>
           </div>
 
-          <div class="step-item">
+          <div class="step-item ui-piece" style="--stagger: 11;">
             <div class="step-num">5</div>
             <div class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>
@@ -1367,20 +1664,20 @@
 
     <!-- TAB: UPDATE -->
     <section id="tab-update" class="tab-panel" role="tabpanel">
-      <div class="section-header">
+      <div class="section-header ui-piece" style="--stagger: 0;">
         <h2>ข่าวสารและอัปเดตเกม</h2>
         <p>อัปเดตเนื้อหาได้ทันทีโดยแก้ไขไฟล์ <code>update/update.txt</code> และวางรูปชื่อ <code>ud</code> ในโฟลเดอร์ <code>update/</code></p>
       </div>
 
-      <div class="update-card">
+      <div class="update-card ui-piece" style="--stagger: 1;">
         <div id="update-image-box" class="update-image-wrap" style="display: none;">
           <img id="update-ud-img" src="update/ud.jpg" alt="รูปภาพอัปเดตเกม SURVIVE" onclick="openLightbox(this.src)" />
         </div>
 
         <div class="update-content">
-          <div id="update-date" class="update-date"></div>
-          <h3 id="update-title" class="update-title">กำลังโหลดข้อมูลอัปเดต...</h3>
-          <div id="update-body" class="update-body"></div>
+          <div id="update-date" class="update-date ui-pop" style="--stagger: 2;"></div>
+          <h3 id="update-title" class="update-title ui-piece" style="--stagger: 3;">กำลังโหลดข้อมูลอัปเดต...</h3>
+          <div id="update-body" class="update-body ui-piece" style="--stagger: 4;"></div>
           <p class="update-tip"></p>
         </div>
       </div>
@@ -1388,13 +1685,13 @@
 
     <!-- TAB 2: DOWNLOAD -->
     <section id="tab-download" class="tab-panel" role="tabpanel">
-      <div class="section-header">
+      <div class="section-header ui-piece" style="--stagger: 0;">
         <h2 class="download-heading">คุณต้องการดาวน์โหลดตัวเกมไหน</h2>
         <p>เลือกแพลตฟอร์มที่ต้องการดาวน์โหลด หรือเข้าเล่นผ่านบราวเซอร์ได้ทันที</p>
       </div>
 
       <div class="download-grid">
-        <div class="dl-card">
+        <div class="dl-card ui-pop" style="--stagger: 1;">
           <div>
             <div class="dl-icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
@@ -1409,13 +1706,13 @@
           </a>
         </div>
 
-        <div class="dl-card">
+        <div class="dl-card ui-pop" style="--stagger: 2;">
           <div>
             <div class="dl-icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
             </div>
             <div class="dl-title">ตัวเกมของ มือถือ</div>
-            <div class="dl-note">ไฟล์ติดตั้ง .apk บน MediaFire</div>
+            <div class="dl-note">ไฟล์ติดตั้ง .apk บน Discord</div>
             <p class="dl-sub">สำหรับสมาร์ทโฟนและแท็บเล็ต Android</p>
           </div>
           <a class="btn-action" href="https://discord.gg/nuu5NSmVfB" target="_blank" rel="noopener noreferrer">
@@ -1424,7 +1721,7 @@
           </a>
         </div>
 
-        <div class="dl-card featured">
+        <div class="dl-card featured ui-pop" style="--stagger: 3;">
           <div>
             <div class="dl-icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
@@ -1448,16 +1745,16 @@
 
     <!-- TAB 3: CONTACT -->
     <section id="tab-contact" class="tab-panel" role="tabpanel">
-      <div class="section-header">
+      <div class="section-header ui-piece" style="--stagger: 0;">
         <h2>ติดต่อผู้พัฒนา</h2>
         <p>ติดตามอัปเดตตัวเกม พูดคุย และรับข่าวสารต่างๆ ได้ทาง YouTube และ Discord</p>
       </div>
 
-      <div class="contact-card">
+      <div class="contact-card ui-piece" style="--stagger: 1;">
         <p style="color: var(--text-secondary);">กดที่การ์ดช่องทางด้านล่างเพื่อไปยัง YouTube หรือเข้าร่วมเซิร์ฟเวอร์ Discord ของผู้พัฒนา</p>
 
         <div class="contact-list">
-          <a class="yt-link-box" href="https://www.youtube.com/@BosswingXD181" target="_blank" rel="noopener noreferrer" aria-label="เปิดช่อง YouTube BosswingXD181">
+          <a class="yt-link-box ui-pop" style="--stagger: 2;" href="https://www.youtube.com/@BosswingXD181" target="_blank" rel="noopener noreferrer" aria-label="เปิดช่อง YouTube BosswingXD181">
             <div class="yt-icon-emblem">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
@@ -1469,15 +1766,19 @@
             </div>
           </a>
 
-          <a class="yt-link-box dc-link-box" href="https://discord.gg/nuu5NSmVfB" target="_blank" rel="noopener noreferrer" aria-label="เข้าร่วมเซิร์ฟเวอร์ Discord">
+          <a class="yt-link-box dc-link-box ui-pop" style="--stagger: 3;" href="https://discord.gg/nuu5NSmVfB" target="_blank" rel="noopener noreferrer" aria-label="เข้าร่วมเซิร์ฟเวอร์ Discord">
             <div class="dc-icon-emblem">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
               </svg>
             </div>
             <div class="yt-info">
-              <h3>Discord Server</h3>
+              <h3 data-dc-guild-name>Discord Server</h3>
               <span>https://discord.gg/nuu5NSmVfB</span>
+              <div class="dc-member-meta">
+                <span class="dc-badge-chip">สมาชิกทั้งหมด: <strong data-dc-members>กำลังโหลด...</strong> คน</span>
+                <span class="dc-badge-chip">ออนไลน์: <strong data-dc-online>...</strong> คน</span>
+              </div>
             </div>
           </a>
         </div>
@@ -1486,12 +1787,12 @@
 
     <!-- TAB 4: DONATE -->
     <section id="tab-donate" class="tab-panel" role="tabpanel">
-      <div class="section-header">
+      <div class="section-header ui-piece" style="--stagger: 0;">
         <h2>โดเนทสนับสนุนผู้พัฒนา</h2>
         <p>ร่วมสนับสนุนเพื่อเป็นกำลังใจในการพัฒนาเกมต่อไป</p>
       </div>
 
-      <div class="donate-card">
+      <div class="donate-card ui-piece" style="--stagger: 1;">
         <div class="donate-frame">
           <img
             id="donate-img"
@@ -1514,16 +1815,16 @@
 
     <!-- TAB 5: MAKE BY -->
     <section id="tab-makeby" class="tab-panel" role="tabpanel">
-      <div class="makeby-card">
-        <h1 class="makeby-hero-title">Make by <span>Boss</span></h1>
+      <div class="makeby-card ui-piece" style="--stagger: 0;">
+        <h1 class="makeby-hero-title ui-piece" style="--stagger: 1;">Make by <span>Boss</span></h1>
 
         <div class="creator-details">
-          <div class="creator-row">
+          <div class="creator-row ui-pop" style="--stagger: 2;">
             <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             <p>คนสร้างเป็นเด็กอายุ 13 ปี วันเดิด วันอังคาร วันที่ 17 กันยายน พ.ศ.2556</p>
           </div>
 
-          <div class="creator-row">
+          <div class="creator-row ui-pop" style="--stagger: 3;">
             <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             <p>มีแรงบันดาลใจจากการที่เลื่อน tiktok อยู่แล้วเจอเกมซอมบี้เลยอยากทำบ้าง</p>
           </div>
@@ -1555,6 +1856,26 @@
   </footer>
 
   <script>
+    function setTheme(themeName) {
+      const validThemes = ['dark', 'sakura', 'light', 'cyber'];
+      const chosen = validThemes.includes(themeName) ? themeName : 'dark';
+      document.documentElement.setAttribute('data-theme', chosen);
+      try {
+        localStorage.setItem('survive_theme', chosen);
+      } catch (e) {}
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeChoice === chosen);
+      });
+    }
+
+    (function restoreTheme() {
+      try {
+        const saved = localStorage.getItem('survive_theme');
+        if (saved) setTheme(saved);
+      } catch (e) {}
+    })();
+
     function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const isActive = btn.dataset.tab === tabId;
@@ -1563,9 +1884,45 @@
       });
 
       document.querySelectorAll('.tab-panel').forEach(panel => {
-        panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+        const isActive = panel.id === 'tab-' + tabId;
+        panel.classList.remove('active');
+        if (isActive) {
+          void panel.offsetWidth;
+          panel.classList.add('active');
+        }
       });
     }
+
+    async function loadDiscordServerStats() {
+      const inviteCode = 'nuu5NSmVfB';
+      const memberEls = document.querySelectorAll('[data-dc-members]');
+      const onlineEls = document.querySelectorAll('[data-dc-online]');
+      const guildNameEls = document.querySelectorAll('[data-dc-guild-name]');
+
+      try {
+        const res = await fetch(`https://discord.com/api/v10/invites/${inviteCode}?with_counts=true`);
+        if (!res.ok) throw new Error('Discord invite fetch failed');
+        const data = await res.json();
+
+        const totalMembers = typeof data.approximate_member_count === 'number'
+          ? data.approximate_member_count.toLocaleString('th-TH')
+          : 'ไม่ระบุ';
+        const onlineMembers = typeof data.approximate_presence_count === 'number'
+          ? data.approximate_presence_count.toLocaleString('th-TH')
+          : '0';
+
+        memberEls.forEach(el => { el.textContent = totalMembers; });
+        onlineEls.forEach(el => { el.textContent = onlineMembers; });
+        if (data.guild && data.guild.name) {
+          guildNameEls.forEach(el => { el.textContent = `Discord : ${data.guild.name}`; });
+        }
+      } catch (err) {
+        memberEls.forEach(el => { el.textContent = 'เข้าดูใน Discord'; });
+        onlineEls.forEach(el => { el.textContent = '-'; });
+      }
+    }
+
+    loadDiscordServerStats();
 
     function openLightbox(imgSrc) {
       const box = document.getElementById('lightbox');
@@ -1609,7 +1966,7 @@
       if (e.target.closest('.tab-btn') || e.target.closest('.brand')) {
         return;
       }
-      const interactive = e.target.closest('button, a.btn-action, a.yt-link-box, a.donate-direct-link, .shot-card');
+      const interactive = e.target.closest('button, a.btn-action, a.yt-link-box, a.donate-direct-link, a.discord-live-pill, .shot-card');
       if (interactive) {
         playSound(soundClick);
       }
