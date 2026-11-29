@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SURVIVE - Zombie Infested City | Official Game Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #090d14;
+      --bg-elevated: #0f1622;
+      --bg-card: rgba(18, 26, 40, 0.82);
+      --bg-card-solid: #121a28;
+      --bg-soft: rgba(30, 41, 59, 0.65);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(248, 113, 113, 0.42);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-crimson: #ef4444;
+      --accent-crimson-deep: #b91c1c;
+      --accent-crimson-soft: rgba(239, 68, 68, 0.14);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.15);
+      --glow-crimson: 0 12px 35px rgba(239, 68, 68, 0.22);
+      --glow-emerald: 0 12px 30px rgba(16, 185, 129, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Kanit', sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(239, 68, 68, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(16, 185, 129, 0.10), transparent 38%),
+        linear-gradient(180deg, #0b1019 0%, #090d14 55%, #070a10 100%);
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: 0;
+    }
+
+    /* Sticky Top Navigation */
+    header {
+      background: rgba(11, 16, 25, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      min-height: 74px;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
+      border: 1px solid rgba(254, 202, 202, 0.28);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+    }
+
+    .brand-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.42rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff 0%, #fca5a5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: block;
+      letter-spacing: 1.2px;
+      margin-top: 2px;
+    }
+
+    nav.tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px 0;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .tab-btn:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      border-color: rgba(148, 163, 184, 0.2);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22) 0%, rgba(185, 28, 28, 0.14) 100%);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.45);
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.2);
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 22px 72px;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Banner inside Home */
+    .hero-banner {
+      position: relative;
+      border-radius: 18px;
+      padding: 36px 34px;
+      margin-bottom: 34px;
+      background:
+        linear-gradient(125deg, rgba(239, 68, 68, 0.18) 0%, rgba(15, 23, 42, 0.92) 48%, rgba(16, 185, 129, 0.12) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-banner::after {
+      content: "7 DAYS";
+      position: absolute;
+      right: -14px;
+      bottom: -26px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 6.5rem;
+      letter-spacing: 6px;
+      color: rgba(255, 255, 255, 0.035);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+    }
+
+    .hero-title {
+      font-family: 'Chakra Petch', 'Kanit', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title span {
+      color: #f87171;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 600px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-btn-primary {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      color: #ffffff;
+      border: 1px solid rgba(254, 202, 202, 0.3);
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--glow-crimson);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(239, 68, 68, 0.35);
+    }
+
+    .hero-btn-secondary {
+      background: rgba(15, 23, 42, 0.75);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .hero-btn-secondary:hover {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Section Headings */
+    .section-header {
+      margin-bottom: 24px;
+      border-left: 4px solid var(--accent-crimson);
+      padding-left: 16px;
+    }
+
+    .section-header h1,
+    .section-header h2 {
+      font-family: 'Chakra Petch', 'Kanit', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      letter-spacing: 0.3px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-top: 4px;
+    }
+
+    /* Tab 1: Home - Screenshot Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .shot-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .shot-card:hover {
+      border-color: rgba(248, 113, 113, 0.5);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(248, 113, 113, 0.22);
+    }
+
+    .shot-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #0b111c;
+      overflow: hidden;
+    }
+
+    .shot-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 58%, rgba(9, 13, 20, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .shot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .shot-card:hover .shot-img-wrap img {
+      transform: scale(1.045);
+    }
+
+    .shot-caption {
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.78);
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      gap: 12px;
+    }
+
+    .shot-caption strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .shot-zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .shot-zoom-hint svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* How to Play Section */
+    .howto-wrapper {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 34px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+    }
+
+    .howto-title {
+      font-family: 'Chakra Petch', 'Kanit', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .howto-title svg {
+      width: 28px;
+      height: 28px;
+      stroke: #f87171;
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    .howto-sub {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-item {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .step-item:hover {
+      transform: translateX(4px);
+      border-color: rgba(248, 113, 113, 0.4);
+      background: rgba(23, 35, 58, 0.88);
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .step-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #f8fafc;
+    }
+
+    /* Update Tab */
+    .update-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      max-width: 860px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .update-image-wrap {
+      width: 100%;
+      background-color: #06090f;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .update-image-wrap img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      cursor: pointer;
+    }
+
+    .update-content {
+      padding: 30px;
+    }
+
+    .update-date {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #34d399;
+      background-color: var(--accent-emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .update-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .update-body {
+      color: var(--text-secondary);
+      font-size: 1.04rem;
+      white-space: pre-line;
+      line-height: 1.8;
+    }
+
+    .update-tip {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Download Tab */
+    .download-heading {
+      font-family: 'Chakra Petch', 'Kanit', sans-serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .dl-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dl-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(148, 163, 184, 0.36);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    .dl-card.featured {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(165deg, rgba(16, 185, 129, 0.12) 0%, rgba(18, 26, 40, 0.9) 65%);
+    }
+
+    .dl-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8fafc;
+      margin-bottom: 18px;
+    }
+
+    .dl-card.featured .dl-icon-box {
+      background: var(--accent-emerald-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+
+    .dl-icon-box svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dl-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .dl-note {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: #fcd34d;
+      background-color: var(--accent-amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .dl-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.9);
+      color: #ffffff;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-action svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .btn-action:hover {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: rgba(248, 113, 113, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-play-browser {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      border-color: rgba(167, 243, 208, 0.35);
+      color: #ffffff;
+      box-shadow: var(--glow-emerald);
+    }
+
+    .btn-play-browser:hover {
+      background: linear-gradient(135deg, #059669 0%, #065f46 100%);
+      border-color: rgba(167, 243, 208, 0.5);
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.34);
+    }
+
+    .status-toast {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fde68a;
+      font-size: 0.94rem;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-toast.show {
+      display: flex;
+    }
+
+    .status-toast svg {
+      width: 18px;
+      height: 18px;
+      stroke: #f59e0b;
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* Contact Tab */
+    .contact-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 680px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+    }
+
+    .yt-link-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+      text-decoration: none;
+      color: #ffffff;
+      margin-top: 18px;
+      transition: all 0.22s ease;
+    }
+
+    .yt-link-box:hover {
+      border-color: rgba(239, 68, 68, 0.6);
+      background: rgba(30, 41, 59, 0.95);
+      transform: translateY(-2px);
+      box-shadow: var(--glow-crimson);
+    }
+
+    .yt-icon-emblem {
+      width: 68px;
+      height: 48px;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35);
+    }
+
+    .yt-icon-emblem svg {
+      width: 30px;
+      height: 30px;
+      fill: #ffffff;
+    }
+
+    .yt-info h3 {
+      font-size: 1.22rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: #ffffff;
+    }
+
+    .yt-info span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    /* Donate Tab */
+    .donate-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 620px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+    }
+
+    .donate-frame {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .donate-frame img {
+      max-width: 100%;
+      max-height: 460px;
+      border-radius: 10px;
+      display: inline-block;
+      object-fit: contain;
+    }
+
+    .donate-fallback {
+      padding: 24px 12px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .donate-direct-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 10px 18px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 9px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .donate-direct-link:hover {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .donate-direct-link svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Make By Tab */
+    .makeby-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 36px;
+      max-width: 780px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+    }
+
+    .makeby-hero-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 2.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.8px;
+      line-height: 1.15;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .makeby-hero-title span {
+      color: #f87171;
+    }
+
+    .creator-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .creator-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .creator-row svg {
+      width: 22px;
+      height: 22px;
+      stroke: #34d399;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .creator-row p {
+      font-size: 1.06rem;
+      color: #f8fafc;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1080px;
+      width: 100%;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background-color: #06090f;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -46px;
+      right: 0;
+      background-color: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.92rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background-color: #ef4444;
+    }
+
+    .lightbox-close svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Anti-Inspect / Anti-Dump / Anti-Copy Protection */
+    .no-select-protect {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    #devtools-shield {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #06090f;
+      color: #f8fafc;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    #devtools-shield.active {
+      display: flex;
+    }
+
+    .shield-box {
+      max-width: 520px;
+      background: #111827;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 14px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
+    }
+
+    .shield-box h2 {
+      font-family: 'Chakra Petch', 'Kanit', sans-serif;
+      font-size: 1.6rem;
+      color: #f87171;
+      margin-bottom: 10px;
+    }
+
+    .shield-box p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(9, 13, 20, 0.9);
+      padding: 22px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .download-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-banner {
+        padding: 24px 20px;
+      }
+      .hero-title {
+        font-size: 1.9rem;
+      }
+      .makeby-hero-title {
+        font-size: 2.15rem;
+      }
+      .howto-wrapper {
+        padding: 22px 18px;
+      }
+      .step-item {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body class="no-select-protect">
+
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="switchTab('home')">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="3" x2="12" y2="7"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+            <line x1="3" y1="12" x2="7" y2="12"></line>
+            <line x1="17" y1="12" x2="21" y2="12"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">SURVIVE</span>
+          <span class="brand-sub">ZOMBIE INFESTED CITY</span>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="เมนูหลัก">
+        <button class="tab-btn active" data-tab="home" onclick="switchTab('home')" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M9 20v-6h6v6"></path></svg>
+          <span>Home</span>
+        </button>
+
+        <button class="tab-btn" data-tab="update" onclick="switchTab('update')" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          <span>อัปเดต</span>
+        </button>
+
+        <button class="tab-btn" data-tab="download" onclick="switchTab('download')" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Download</span>
+        </button>
+
+        <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          <span>ติดต่อ</span>
+        </button>
+
+        <button class="tab-btn" data-tab="donate" onclick="switchTab('donate')" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+          <span>โดเนท</span>
+        </button>
+
+        <button class="tab-btn" data-tab="makeby" onclick="switchTab('makeby')" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          <span>Make By</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: HOME -->
+    <section id="tab-home" class="tab-panel active" role="tabpanel">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span class="hero-dot"></span>
+            <span>SURVIVAL ACTION • 7 DAYS ESCAPE</span>
+          </div>
+          <h1 class="hero-title">SURVIVE <span>IN A ZOMBIE INFESTED CITY</span></h1>
+          <p class="hero-desc">ออกสำรวจเมืองร้าง ค้นหาอาวุธ กระสุน ไม้ อาหาร และกล่องพยาบาล เอาชีวิตรอดให้ครบ 7 วันก่อนมุ่งหน้าสู่สนามบินเพื่อขึ้นเครื่องบินหนีออกไปด้วยกัน</p>
+        </div>
+
+        <div class="hero-cta-group">
+          <button class="hero-btn-primary" onclick="switchTab('download')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>ดาวน์โหลด / เล่นเลย</span>
+          </button>
+          <button class="hero-btn-secondary" onclick="switchTab('update')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <span>ดูอัปเดตล่าสุด</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>ภาพตัวอย่างภายในเกม</h2>
+        <p>คลิกที่รูปภาพเพื่อขยายดูรายละเอียดเต็มหน้าจอ</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="shot-card" onclick="openLightbox('images/screen1.jpg')">
+          <div class="shot-img-wrap">
+            <img src="images/screen1.jpg" alt="หน้าหลักเกม Survive In A Zombie Infested City" />
+          </div>
+          <div class="shot-caption">
+            <strong>หน้าหลักและบรรยากาศเมืองร้าง</strong>
+            <span class="shot-zoom-hint">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              ขยายรูป
+            </span>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/screen2.jpg')">
+          <div class="shot-img-wrap">
+            <img src="images/screen2.jpg" alt="การสำรวจเมืองและเก็บกล่องพยาบาล" />
+          </div>
+          <div class="shot-caption">
+            <strong>สำรวจถนนและเก็บไอเทมเอาตัวรอด</strong>
+            <span class="shot-zoom-hint">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              ขยายรูป
+            </span>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/screen3.jpg')">
+          <div class="shot-img-wrap">
+            <img src="images/screen3.jpg" alt="อาวุธปืนไรเฟิลและการต่อสู้ในเมือง" />
+          </div>
+          <div class="shot-caption">
+            <strong>เตรียมอาวุธและกระสุนให้พร้อม</strong>
+            <span class="shot-zoom-hint">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              ขยายรูป
+            </span>
+          </div>
+        </div>
+
+        <div class="shot-card" onclick="openLightbox('images/screen4.jpg')">
+          <div class="shot-img-wrap">
+            <img src="images/screen4.jpg" alt="สนามบินและเครื่องบินสำหรับหลบหนี" />
+          </div>
+          <div class="shot-caption">
+            <strong>เป้าหมายสุดท้าย: สนามบินและเครื่องบินหนีตาย</strong>
+            <span class="shot-zoom-hint">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              ขยายรูป
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- How to Play Section -->
+      <div class="howto-wrapper">
+        <h2 class="howto-title">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          วิธีสอนเล่น
+        </h2>
+        <p class="howto-sub">ทำตามขั้นตอนด้านล่างเพื่อเอาชีวิตรอดให้ครบ 7 วันและหนีออกจากเมือง</p>
+
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="3" x2="12" y2="7"></line><line x1="12" y1="17" x2="12" y2="21"></line><line x1="3" y1="12" x2="7" y2="12"></line><line x1="17" y1="12" x2="21" y2="12"></line></svg>
+            </div>
+            <div class="step-text">1.เก็บปืนหากระสุนเก็บไม้และเตรียมตัวรับมือกับซอมบี้</div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="12" y1="11" x2="12" y2="16"></line><line x1="9.5" y1="13.5" x2="14.5" y2="13.5"></line></svg>
+            </div>
+            <div class="step-text">2.หาอาหารและกล่องพยาบาล</div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <div class="step-text">3.เล่นให้ครบ 7 วันและรอดชีวิตให้ได้</div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+            </div>
+            <div class="step-text">4.พอเล่นครบ 7 วันแล้วให้ไปที่สนามบิน</div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>
+            </div>
+            <div class="step-text">5.พอมาถึงสนามบินแล้วให้ขึ้นเครื่องบินแล้วบินหนีออกจากเมืองซอมบี้</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: UPDATE -->
+    <section id="tab-update" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <h2>ข่าวสารและอัปเดตเกม</h2>
+        <p>อัปเดตเนื้อหาได้ทันทีโดยแก้ไขไฟล์ <code>update/update.txt</code> และวางรูปชื่อ <code>ud</code> ในโฟลเดอร์ <code>update/</code></p>
+      </div>
+
+      <div class="update-card">
+        <div id="update-image-box" class="update-image-wrap" style="display: none;">
+          <img id="update-ud-img" src="update/ud.jpg" alt="รูปภาพอัปเดตเกม SURVIVE" onclick="openLightbox(this.src)" />
+        </div>
+
+        <div class="update-content">
+          <div id="update-date" class="update-date"></div>
+          <h3 id="update-title" class="update-title">กำลังโหลดข้อมูลอัปเดต...</h3>
+          <div id="update-body" class="update-body"></div>
+          <p class="update-tip"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DOWNLOAD -->
+    <section id="tab-download" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <h2 class="download-heading">คุณต้องการดาวน์โหลดตัวเกมไหน</h2>
+        <p>เลือกแพลตฟอร์มที่ต้องการดาวน์โหลด หรือเข้าเล่นผ่านบราวเซอร์ได้ทันที</p>
+      </div>
+
+      <div class="download-grid">
+        <div class="dl-card">
+          <div>
+            <div class="dl-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <div class="dl-title">ตัวเกมของ Windows</div>
+            <div class="dl-note">ไฟล์ติดตั้ง .exe (โฟลเดอร์ game/)</div>
+            <p class="dl-sub">สำหรับคอมพิวเตอร์ระบบปฏิบัติการ Windows (PC)</p>
+          </div>
+          <a class="btn-action" href="game/survive-windows.exe" download="survive-windows.exe" onclick="checkGameFile(event, 'game/survive-windows.exe', 'Windows (.exe)')">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>ดาวน์โหลดสำหรับ Windows (.exe)</span>
+          </a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </div>
+            <div class="dl-title">ตัวเกมของ มือถือ</div>
+            <div class="dl-note">ไฟล์ติดตั้ง .apk (โฟลเดอร์ game/)</div>
+            <p class="dl-sub">สำหรับสมาร์ทโฟนและแท็บเล็ต Android</p>
+          </div>
+          <a class="btn-action" href="game/survive-android.apk" download="survive-android.apk" onclick="checkGameFile(event, 'game/survive-android.apk', 'มือถือ (.apk)')">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>ดาวน์โหลดสำหรับ มือถือ (.apk)</span>
+          </a>
+        </div>
+
+        <div class="dl-card featured">
+          <div>
+            <div class="dl-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <div class="dl-title">เล่นบนบาวเซอร์</div>
+            <div class="dl-note">(ไม่ค่อยแนะนำในมือถือ)</div>
+            <p class="dl-sub">เข้าเล่นบนหน้าเว็บได้ทันทีโดยไม่ต้องติดตั้งไฟล์</p>
+          </div>
+          <a class="btn-action btn-play-browser" href="https://zombie-dusky.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>เล่นบนบาวเซอร์</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="dl-toast" class="status-toast" role="status">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <span id="dl-toast-text"></span>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONTACT -->
+    <section id="tab-contact" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <h2>ติดต่อผู้พัฒนา</h2>
+        <p>ติดตามอัปเดตตัวเกมและผลงานต่างๆ ได้ทางช่อง YouTube</p>
+      </div>
+
+      <div class="contact-card">
+        <p style="color: var(--text-secondary);">กดที่ไอคอนหรือการ์ด YouTube ด้านล่างเพื่อไปยังช่องทางการติดต่อหลัก</p>
+
+        <a class="yt-link-box" href="https://www.youtube.com/@BosswingXD181" target="_blank" rel="noopener noreferrer" aria-label="เปิดช่อง YouTube BosswingXD181">
+          <div class="yt-icon-emblem">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </div>
+          <div class="yt-info">
+            <h3>YouTube : @BosswingXD181</h3>
+            <span>https://www.youtube.com/@BosswingXD181</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- TAB 4: DONATE -->
+    <section id="tab-donate" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <h2>โดเนทสนับสนุนผู้พัฒนา</h2>
+        <p>ร่วมสนับสนุนเพื่อเป็นกำลังใจในการพัฒนาเกมต่อไป</p>
+      </div>
+
+      <div class="donate-card">
+        <div class="donate-frame">
+          <img
+            id="donate-img"
+            src="https://ibb.co/cnFvgLN"
+            alt="ช่องทางโดเนท"
+            onerror="handleDonateImgError()"
+          />
+          <div id="donate-fallback" class="donate-fallback" style="display: none;">
+            <p>รูปภาพโดเนทถูกฝากไว้ที่ลิงก์ภายนอก สามารถกดเปิดดูรูปภาพเต็มได้จากปุ่มด้านล่าง</p>
+          </div>
+          <div>
+            <a class="donate-direct-link" href="https://ibb.co/cnFvgLN" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              <span>เปิดรูปภาพโดเนท (https://ibb.co/cnFvgLN)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MAKE BY -->
+    <section id="tab-makeby" class="tab-panel" role="tabpanel">
+      <div class="makeby-card">
+        <h1 class="makeby-hero-title">Make by <span>Boss</span></h1>
+
+        <div class="creator-details">
+          <div class="creator-row">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <p>คนสร้างเป็นเด็กอายุ 13 ปี วันเดิด วันอังคาร วันที่ 17 กันยายน พ.ศ.2556</p>
+          </div>
+
+          <div class="creator-row">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <p>มีแรงบันดาลใจจากการที่เลื่อน tiktok อยู่แล้วเจอเกมซอมบี้เลยอยากทำบ้าง</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox for full screen preview -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox(event)">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <span>ปิดหน้าต่าง</span>
+      </button>
+      <img id="lightbox-img" src="" alt="ภาพขยายจากในเกม" />
+    </div>
+  </div>
+
+  <div id="devtools-shield" role="alert" aria-live="assertive">
+    <div class="shield-box">
+      <h2>ตรวจพบการเปิดเครื่องมือตรวจสอบหรือพยายามดึงข้อมูล</h2>
+      <p>ระบบป้องกันซอร์สโค้ดและไฟล์ของเว็บไซต์ SURVIVE ถูกเปิดใช้งาน กรุณาปิด DevTools แล้วรีเฟรชหน้าเว็บใหม่เพื่อใช้งานต่อ</p>
+    </div>
+  </div>
+
+  <footer>
+    SURVIVE - Zombie Infested City | Make by Boss
+  </footer>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+      });
+    }
+
+    function openLightbox(imgSrc) {
+      const box = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = imgSrc;
+      box.classList.add('open');
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox' || event.target.closest('.lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    });
+
+    const soundClick = new Audio('audio/click.mp3');
+    const soundStart = new Audio('audio/start.mp3');
+    soundClick.preload = 'auto';
+    soundStart.preload = 'auto';
+
+    function playSound(audioObj) {
+      try {
+        const clone = audioObj.cloneNode();
+        clone.volume = 0.85;
+        clone.play().catch(() => {});
+      } catch (err) {}
+    }
+
+    document.querySelectorAll('.tab-btn, .brand').forEach(el => {
+      el.addEventListener('click', () => {
+        playSound(soundStart);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.tab-btn') || e.target.closest('.brand')) {
+        return;
+      }
+      const interactive = e.target.closest('button, a.btn-action, a.yt-link-box, a.donate-direct-link, .shot-card');
+      if (interactive) {
+        playSound(soundClick);
+      }
+    });
+
+    async function checkGameFile(event, filePath, platformLabel) {
+      if (window.location.protocol === 'file:') {
+        return;
+      }
+      event.preventDefault();
+      try {
+        const res = await fetch(filePath, { method: 'HEAD' });
+        if (res.ok) {
+          const tempLink = document.createElement('a');
+          tempLink.href = filePath;
+          tempLink.download = filePath.split('/').pop();
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          document.body.removeChild(tempLink);
+        } else {
+          notifyDownload(platformLabel, filePath);
+        }
+      } catch (err) {
+        notifyDownload(platformLabel, filePath);
+      }
+    }
+
+    function notifyDownload(platform, filePath) {
+      const toast = document.getElementById('dl-toast');
+      const text = document.getElementById('dl-toast-text');
+      text.textContent = 'ไม่พบไฟล์ ' + filePath + ' กรุณานำไฟล์ตัวเกม ' + platform + ' ไปใส่ไว้ในโฟลเดอร์ game/ ก่อน';
+      toast.classList.add('show');
+    }
+
+    function handleDonateImgError() {
+      const img = document.getElementById('donate-img');
+      const fallback = document.getElementById('donate-fallback');
+      img.style.display = 'none';
+      fallback.style.display = 'block';
+    }
+
+    async function loadUpdateFolderData() {
+      const titleEl = document.getElementById('update-title');
+      const dateEl = document.getElementById('update-date');
+      const bodyEl = document.getElementById('update-body');
+      const imgBox = document.getElementById('update-image-box');
+      const imgEl = document.getElementById('update-ud-img');
+
+      const extensions = ['jpg', 'png', 'webp', 'jpeg'];
+      for (const ext of extensions) {
+        const candidate = `update/ud.${ext}?t=${Date.now()}`;
+        const found = await new Promise((resolve) => {
+          const probe = new Image();
+          probe.onload = () => resolve(true);
+          probe.onerror = () => resolve(false);
+          probe.src = candidate;
+        });
+        if (found) {
+          imgEl.src = candidate;
+          imgBox.style.display = 'block';
+          break;
+        }
+      }
+
+      try {
+        const res = await fetch(`update/update.txt?t=${Date.now()}`);
+        if (!res.ok) throw new Error('not found');
+        const rawText = (await res.text()).replace(/^\uFEFF/, '').trim();
+
+        if (!rawText) {
+          titleEl.textContent = 'ยังไม่มีข้อความอัปเดต';
+          bodyEl.textContent = 'เปิดไฟล์ update/update.txt แล้วเขียนข้อความอัปเดตลงไปได้เลย';
+          return;
+        }
+
+        const lines = rawText.split(/\r?\n/);
+        let heading = '';
+        let dateText = '';
+        const detailLines = [];
+        let foundDetailMarker = false;
+
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!heading && /^หัวข้อ\s*[:：]/i.test(trimmed)) {
+            heading = trimmed.replace(/^หัวข้อ\s*[:：]\s*/i, '');
+          } else if (!dateText && /^วันที่\s*[:：]/i.test(trimmed)) {
+            dateText = trimmed.replace(/^วันที่\s*[:：]\s*/i, '');
+          } else if (/^รายละเอียด\s*[:：]?$/i.test(trimmed)) {
+            foundDetailMarker = true;
+          } else {
+            detailLines.push(line);
+          }
+        }
+
+        titleEl.textContent = heading || 'อัปเดตล่าสุด';
+        if (dateText) {
+          dateEl.textContent = dateText;
+          dateEl.style.display = 'inline-block';
+        } else {
+          dateEl.style.display = 'none';
+        }
+        bodyEl.textContent = detailLines.join('\n').trim() || (!foundDetailMarker ? rawText : '');
+      } catch (e) {
+        titleEl.textContent = 'นี้คือช่องการแจ้งเตือนอัปเดตต่างๆ';
+        bodyEl.textContent = 'สามารถติตตามเพื่อดูข่าวสารสำหรับเกมได้';
+      }
+    }
+
+    loadUpdateFolderData();
+
+    (function initSiteProtection() {
+      const shieldEl = document.getElementById('devtools-shield');
+      let isTripped = false;
+
+      function triggerShield() {
+        if (isTripped) return;
+        isTripped = true;
+        if (shieldEl) {
+          shieldEl.classList.add('active');
+        }
+        try {
+          const mainEl = document.querySelector('main');
+          if (mainEl) {
+            mainEl.innerHTML = '';
+          }
+        } catch (e) {}
+      }
+
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        return false;
+      }, { capture: true });
+
+      document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+        return false;
+      }, { capture: true });
+
+      document.addEventListener('copy', function(e) {
+        e.preventDefault();
+        return false;
+      }, { capture: true });
+
+      document.addEventListener('cut', function(e) {
+        e.preventDefault();
+        return false;
+      }, { capture: true });
+
+      document.addEventListener('keydown', function(e) {
+        const key = (e.key || '').toLowerCase();
+        const isF12 = e.keyCode === 123 || key === 'f12';
+        const isCtrlShiftDev = (e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'k', 'm'].includes(key);
+        const isCtrlSourceOrSave = (e.ctrlKey || e.metaKey) && ['u', 's'].includes(key);
+        const isMacInspect = e.metaKey && e.altKey && ['i', 'j', 'c', 'u'].includes(key);
+
+        if (isF12 || isCtrlShiftDev || isCtrlSourceOrSave || isMacInspect) {
+          e.preventDefault();
+          e.stopPropagation();
+          triggerShield();
+          return false;
+        }
+      }, { capture: true });
+
+      const threshold = 160;
+      function checkWindowDevTools() {
+        const widthGap = Math.abs(window.outerWidth - window.innerWidth);
+        const heightGap = Math.abs(window.outerHeight - window.innerHeight);
+        if (widthGap > threshold || heightGap > threshold) {
+          triggerShield();
+        }
+      }
+
+      const trapObj = {};
+      Object.defineProperty(trapObj, 'dumpGuard', {
+        get: function() {
+          triggerShield();
+          return '';
+        }
+      });
+
+      setInterval(function() {
+        checkWindowDevTools();
+        try {
+          console.debug(trapObj);
+        } catch (err) {}
+      }, 1200);
+
+      window.addEventListener('resize', checkWindowDevTools);
+    })();
+  </script>
+</body>
+</html>
